@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رواق - منصة المشاركة</title>
+<meta name="description" content="رواق منصة مشاركة عربية: انشر تجربتك، وتصفح المواضيع، وتفاعل مع الآخرين.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5efe6; --surface: #fffcf7; --surface-2: #f1eadf; --ink: #1c1a17; --muted: #6e665a;
+  --line: #e4dccd; --accent: #c2410c; --accent-ink: #ffffff; --accent-soft: #fbe3d1;
+  --sage: #3f6b4e; --warn: #9a3412;
+  --shadow: 0 1px 2px rgba(28,26,23,.06), 0 8px 24px rgba(28,26,23,.05);
+  --radius: 20px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14120e; --surface: #1d1a15; --surface-2: #26221b; --ink: #f4eee4; --muted: #a69d8f;
+    --line: #36311a; --accent: #fb923c; --accent-ink: #1a1207; --accent-soft: #3a2a1c;
+    --sage: #8fbf9d; --warn: #fdba74; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14120e; --surface: #1d1a15; --surface-2: #26221b; --ink: #f4eee4; --muted: #a69d8f;
+  --line: #36311a; --accent: #fb923c; --accent-ink: #1a1207; --accent-soft: #3a2a1c;
+  --sage: #8fbf9d; --warn: #fdba74; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.25);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); direction: rtl;
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 15px; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3, strong { font-family: 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', sans-serif; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+
+.app { max-width: 480px; margin: 0 auto; padding: 4px 0 120px; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 14px 2px 10px; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.mark { width: 36px; height: 36px; border-radius: 12px; background: var(--sage); color: #fff; display: grid; place-items: center; font-size: 17px; }
+.brand h1 { font-size: 19px; margin: 0; font-weight: 800; }
+.pill { font-size: 12px; font-weight: 600; background: var(--accent-soft); color: var(--accent); padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+.pill.admin { background: var(--sage); color: #fff; }
+
+.status { color: var(--warn); font-size: 14px; margin: 0 0 12px; background: var(--surface-2); border-radius: 14px; padding: 10px 14px; }
+.status:empty { display: none; }
+.sec { font-size: 18px; margin: 10px 2px 14px; font-weight: 800; }
+.muted { color: var(--muted); font-size: 14px; margin: 0; }
+.err { color: var(--accent); font-size: 14px; min-height: 1.3em; margin: 8px 0 0; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+.empty { text-align: center; padding: 36px 20px; color: var(--muted); border: 1.5px dashed var(--line); border-radius: var(--radius); }
+.empty .big-ico { font-size: 34px; display: block; margin-bottom: 8px; }
+.empty strong { display: block; color: var(--ink); font-size: 16px; margin-bottom: 4px; }
+.skeleton { height: 180px; border-radius: var(--radius); margin-bottom: 14px; background: var(--surface-2); border: 1px solid var(--line); }
+
+.post { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.post.is-hidden { border-style: dashed; opacity: .8; }
+.head { display: flex; gap: 12px; align-items: center; }
+.avatar { width: 42px; height: 42px; border-radius: 14px; color: #fff; display: grid; place-items: center; font-weight: 700; flex: none; font-size: 16px; font-family: 'Noto Kufi Arabic', sans-serif; }
+.avatar.big { width: 68px; height: 68px; border-radius: 22px; font-size: 28px; }
+.meta { min-width: 0; line-height: 1.35; flex: 1; }
+.meta strong { font-size: 15px; font-weight: 700; }
+.meta small { color: var(--muted); font-size: 13px; }
+.hidden-tag { font-size: 12px; color: var(--warn); font-weight: 600; margin-inline-start: 6px; }
+.topic-pill { font-size: 12px; font-weight: 600; background: var(--surface-2); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.post p.body { margin: 12px 0 0; font-size: 15.5px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tile { margin: 14px 0 6px; border-radius: 16px; aspect-ratio: 16 / 10; display: grid; place-items: center; font-size: 60px; background: linear-gradient(135deg, var(--accent-soft), var(--surface-2)); border: 1px solid var(--line); }
+.tile[data-topic="طبخ"] { background: linear-gradient(135deg, #fde2c4, #f5c99a); }
+.tile[data-topic="سفر"] { background: linear-gradient(135deg, #d9efe6, #a9d8c4); }
+.tile[data-topic="كتب"] { background: linear-gradient(135deg, #e6e0f5, #c8bde8); }
+.tile[data-topic="تقنية"] { background: linear-gradient(135deg, #dbe7f7, #b3cbec); }
+:root[data-theme="dark"] .tile[data-topic="طبخ"] { background: linear-gradient(135deg, #3d2a18, #2a1d12); }
+:root[data-theme="dark"] .tile[data-topic="سفر"] { background: linear-gradient(135deg, #1b3a30, #12271f); }
+:root[data-theme="dark"] .tile[data-topic="كتب"] { background: linear-gradient(135deg, #2b2640, #1d1a2c); }
+:root[data-theme="dark"] .tile[data-topic="تقنية"] { background: linear-gradient(135deg, #1b2c40, #121d2c); }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.act { background: none; border: 0; color: var(--muted); cursor: pointer; padding: 8px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+.act:hover { background: var(--surface-2); color: var(--ink); }
+.act[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); }
+.act.danger { color: var(--warn); }
+.act:disabled { opacity: .45; cursor: default; background: none; }
+.mod { margin-top: 10px; padding: 10px 12px; border-radius: 14px; background: var(--surface-2); border: 1px dashed var(--line); font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.mod .count { font-weight: 700; color: var(--ink); margin-inline-end: 4px; }
+
+.comments { margin-top: 12px; }
+.comment { font-size: 14px; margin: 8px 0; padding: 10px 12px; border-radius: 14px; background: var(--surface-2); overflow-wrap: anywhere; }
+.comment strong { font-size: 13px; }
+.cform { display: flex; gap: 8px; margin-top: 10px; }
+.cform input { flex: 1; min-width: 0; }
+
+input, textarea, select { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; width: 100%; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+label { display: grid; gap: 8px; font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 16px; }
+label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-height: 130px; line-height: 1.7; }
+.counter { font-size: 12px; color: var(--muted); direction: ltr; text-align: right; margin: -8px 0 12px; font-variant-numeric: tabular-nums; }
+
+.primary { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 999px; padding: 10px 20px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.primary:disabled { opacity: .5; cursor: default; }
+.primary.wide { width: 100%; padding: 15px; font-size: 16px; }
+.ghost { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; cursor: pointer; font-weight: 600; color: var(--ink); }
+.ghost.wide { width: 100%; padding: 13px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.chip { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 15px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.profile-card { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; background: linear-gradient(135deg, var(--accent-soft), var(--surface) 70%); }
+.profile-card > div { min-width: 0; }
+.profile-card p { margin: 2px 0 0; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+.stats > div { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; text-align: center; box-shadow: var(--shadow); }
+.stats strong { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+.stats small { color: var(--muted); font-size: 13px; }
+
+/* شاشة الدخول */
+.auth { max-width: 420px; margin: 24px auto 0; }
+.auth h2 { font-size: 20px; margin: 0 0 6px; font-weight: 800; }
+.auth .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--surface-2); border-radius: 999px; padding: 4px; margin: 14px 0 18px; }
+.auth .seg button { background: none; border: 0; border-radius: 999px; padding: 9px; cursor: pointer; font-weight: 600; color: var(--muted); }
+.auth .seg button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.auth form label { margin-bottom: 14px; }
+.auth form input { direction: ltr; text-align: right; }
+
+.tabs { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: min(480px, 100%); background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); display: flex; justify-content: space-around; gap: 4px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); }
+.tab { background: none; border: 0; color: var(--muted); cursor: pointer; display: grid; justify-items: center; gap: 2px; padding: 6px 12px; font-size: 12px; font-weight: 600; border-radius: 14px; min-width: 64px; }
+.tab .ico { font-size: 18px; line-height: 1.1; }
+.tab[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
+.tab.publish .ico { display: grid; place-items: center; width: 40px; height: 32px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-size: 20px; font-weight: 700; }
+.tabs[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">✦</span>
+      <h1>رواق</h1>
+    </div>
+    <span id="badge" class="pill">زائر</span>
+  </header>
+  <p id="status" class="status" role="status"></p>
+
+  <!-- شاشة الدخول: تظهر للزائر فقط -->
+  <section id="v-auth" class="auth" hidden>
+    <div class="card">
+      <h2>أهلاً بك في رواق</h2>
+      <p class="muted">سجّل حساباً لتنشر وتتفاعل. تصفّح المنشورات متاح للجميع.</p>
+      <div class="seg" role="tablist">
+        <button type="button" role="tab" id="tabIn" aria-selected="true" data-mode="in">تسجيل الدخول</button>
+        <button type="button" role="tab" id="tabUp" aria-selected="false" data-mode="up">حساب جديد</button>
+      </div>
+      <form id="authForm">
+        <label id="nameLabel" hidden>الاسم الظاهر
+          <input name="name" maxlength="30" autocomplete="nickname" placeholder="مثال: سارة">
+        </label>
+        <label>البريد الإلكتروني
+          <input name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+        </label>
+        <label>كلمة المرور
+          <input name="password" type="password" required minlength="8" autocomplete="current-password" placeholder="8 أحرف على الأقل">
+        </label>
+        <p id="authErr" class="err" role="alert"></p>
+        <button id="authBtn" class="primary wide" type="submit">دخول</button>
+      </form>
+    </div>
+  </section>
+
+  <main id="appMain" hidden>
+    <section id="v-feed" aria-label="الرئيسية">
+      <h2 class="sec">آخر المنشورات</h2>
+      <div id="feedList"></div>
+    </section>
+
+    <section id="v-discover" aria-label="اكتشف" hidden>
+      <h2 class="sec">اكتشف حسب الموضوع</h2>
+      <div id="chips" class="chips"></div>
+      <div id="discoverList"></div>
+    </section>
+
+    <section id="v-compose" aria-label="منشور جديد" hidden>
+      <h2 class="sec">منشور جديد</h2>
+      <form id="composer" class="card">
+        <label>الموضوع
+          <select name="topic" id="topicSel"></select>
+        </label>
+        <label>ماذا تريد أن تشارك؟
+          <textarea name="body" rows="5" maxlength="600" placeholder="شارك تجربتك أو نصيحتك..."></textarea>
+        </label>
+        <p id="counter" class="counter" aria-live="polite">0 / 600</p>
+        <p id="composeErr" class="err" role="alert"></p>
+        <button id="publishBtn" class="primary wide" type="submit">نشر</button>
+      </form>
+    </section>
+
+    <section id="v-profile" aria-label="ملفي" hidden>
+      <div class="card profile-card">
+        <div class="avatar big" id="meAvatar" aria-hidden="true">ع</div>
+        <div>
+          <strong id="meName">حسابي</strong>
+          <p class="muted" id="meEmail"></p>
+        </div>
+      </div>
+      <div class="stats">
+        <div><strong id="statPosts">0</strong><small>منشورات</small></div>
+        <div><strong id="statLikes">0</strong><small>إعجابات</small></div>
+      </div>
+      <button id="logoutBtn" class="ghost wide" type="button" style="margin-bottom:22px">تسجيل الخروج</button>
+      <h2 class="sec">منشوراتي</h2>
+      <div id="myList"></div>
+    </section>
+  </main>
+</div>
+
+<nav class="tabs" id="tabNav" aria-label="التنقل الرئيسي" hidden>
+  <button class="tab" type="button" data-view="feed"><span class="ico" aria-hidden="true">⌂</span>الرئيسية</button>
+  <button class="tab" type="button" data-view="discover"><span class="ico" aria-hidden="true">◎</span>اكتشف</button>
+  <button class="tab publish" type="button" data-view="compose"><span class="ico" aria-hidden="true">＋</span>انشر</button>
+  <button class="tab" type="button" data-view="profile"><span class="ico" aria-hidden="true">◉</span>ملفي</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  // المفتاح العام فقط. لا تضع مفتاح service_role هنا أبداً.
+  const SUPABASE_URL = 'https://pvikzavhrugsyygiyxaj.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB2aWt6YXZocnVnc3l5Z2l5eGFqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5NDIyOTAsImV4cCI6MjExMjUxODI5MH0.uf1Zh-GVkH_8z_CQuScoyClLy3aiHi-P5ykYSFPYGQs';
+  const REPORT_REASON = 'مخالف للقواعد';
+
+  const TOPICS = { 'طبخ': '🍲', 'سفر': '🌍', 'كتب': '📚', 'تقنية': '💻', 'أخرى': '✨' };
+  const AVATAR_COLORS = ['#3f6b4e', '#c2410c', '#6d5a9e', '#2f6f8f', '#8a6d1f', '#a1475b'];
+  const MAX_TEXT = 600;
+
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true }
+  });
+
+  let me = null;            // { id, email, name, isMod }
+  let posts = [];           // المنشورات كما تظهر
+  let likedIds = new Set();
+  let reportCounts = new Map();
+  let reportedByMe = new Set();
+  let openComments = new Set();
+  let pendingDelete = null;
+  let topicFilter = 'الكل';
+  let authMode = 'in';
+  let loaded = false;
+  let currentView = 'feed';
+
+  const $ = (s) => document.querySelector(s);
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function setStatus(m) { $('#status').textContent = m || ''; }
+
+  function friendly(err) {
+    const msg = (err && (err.message || '')).toLowerCase();
+    const code = err && err.code;
+    if (code === '23505') return 'سبق أن فعلت ذلك.';
+    if (code === '42501' || msg.includes('row-level security')) return 'لا تملك صلاحية لهذا الإجراء.';
+    if (msg.includes('invalid login')) return 'البريد أو كلمة المرور غير صحيحة.';
+    if (msg.includes('already registered') || msg.includes('already been registered')) return 'هذا البريد مسجّل مسبقاً.';
+    if (msg.includes('password')) return 'كلمة المرور قصيرة أو ضعيفة، استخدم 8 أحرف على الأقل.';
+    if (msg.includes('email')) return 'تحقق من صيغة البريد الإلكتروني.';
+    if (msg.includes('network') || msg.includes('fetch')) return 'تعذّر الاتصال. تحقق من الإنترنت وحاول مجدداً.';
+    if (msg.includes('الإخفاء') || msg.includes('عداد')) return 'لا يمكن تنفيذ هذا الإجراء.';
+    return 'تعذّر تنفيذ الطلب الآن. حاول مرة أخرى.';
+  }
+
+  function colorFor(id) {
+    let h = 0; const s = String(id || '');
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return AVATAR_COLORS[h % AVATAR_COLORS.length];
+  }
+  function initial(name) { return (name || 'ع').trim().charAt(0) || 'ع'; }
+  function formatDate(iso) {
+    try { return new Date(iso).toLocaleDateString('ar-DZ', { day: 'numeric', month: 'long' }); } catch (e) { return ''; }
+  }
+
+  function isMine(p) { return !!me && p.authorId === me.id; }
+
+  // ---------- تحميل البيانات ----------
+  async function loadMe() {
+    const { data } = await sb.auth.getSession();
+    const user = data && data.session ? data.session.user : null;
+    if (!user) { me = null; return; }
+    const [{ data: prof }, { data: mod }] = await Promise.all([
+      sb.from('profiles').select('display_name').eq('id', user.id).maybeSingle(),
+      sb.from('moderators').select('user_id').eq('user_id', user.id).maybeSingle()
+    ]);
+    me = {
+      id: user.id,
+      email: user.email || '',
+      name: (prof && prof.display_name) || (user.user_metadata && user.user_metadata.display_name) || 'عضو',
+      isMod: !!mod
+    };
+  }
+
+  async function loadData() {
+    const [postsRes, commentsRes, likesRes, repRes] = await Promise.all([
+      sb.from('posts').select('id,author_id,topic,body,likes_count,hidden,created_at,profiles(display_name)')
+        .order('created_at', { ascending: false }).limit(200),
+      sb.from('comments').select('id,post_id,author_id,body,created_at,profiles(display_name)')
+        .order('created_at', { ascending: true }).limit(1000),
+      me ? sb.from('likes').select('post_id').eq('user_id', me.id) : Promise.resolve({ data: [] }),
+      me ? sb.from('reports').select('post_id,reporter_id') : Promise.resolve({ data: [] })
+    ]);
+
+    if (postsRes.error) { setStatus('تعذّر تحميل المنشورات: ' + friendly(postsRes.error)); loaded = true; render(); return; }
+    setStatus('');
+
+    const commentsBy = new Map();
+    (commentsRes.data || []).forEach((c) => {
+      if (!commentsBy.has(c.post_id)) commentsBy.set(c.post_id, []);
+      commentsBy.get(c.post_id).push({
+        id: c.id, authorId: c.author_id, text: c.body, name: c.profiles && c.profiles.display_name
+      });
+    });
+
+    posts = (postsRes.data || []).map((p) => ({
+      id: p.id,
+      authorId: p.author_id,
+      authorName: (p.profiles && p.profiles.display_name) || 'عضو',
+      topic: TOPICS[p.topic] ? p.topic : 'أخرى',
+      text: p.body,
+      likes: p.likes_count || 0,
+      hidden: !!p.hidden,
+      createdAt: p.created_at,
+      comments: commentsBy.get(p.id) || []
+    }));
+
+    likedIds = new Set((likesRes.data || []).map((r) => r.post_id));
+
+    reportCounts = new Map();
+    reportedByMe = new Set();
+    (repRes.data || []).forEach((r) => {
+      reportCounts.set(r.post_id, (reportCounts.get(r.post_id) || 0) + 1);
+      if (me && r.reporter_id === me.id) reportedByMe.add(r.post_id);
+    });
+
+    loaded = true;
+    render();
+  }
+
+  // ---------- العرض ----------
+  function postCard(p) {
+    const mine = isMine(p);
+    const isMod = !!(me && me.isMod);
+    const card = el('article', 'post' + (p.hidden ? ' is-hidden' : ''));
+
+    const head = el('div', 'head');
+    const av = el('div', 'avatar', initial(p.authorName));
+    av.style.background = mine ? 'var(--accent)' : colorFor(p.authorId);
+    av.setAttribute('aria-hidden', 'true');
+    const meta = el('div', 'meta');
+    meta.append(el('strong', '', mine ? 'أنت' : p.authorName));
+    if (p.hidden) meta.append(el('span', 'hidden-tag', 'مخفي'));
+    meta.append(el('br'), el('small', '', formatDate(p.createdAt)));
+    head.append(av, meta, el('span', 'topic-pill', (TOPICS[p.topic] || '✨') + ' ' + p.topic));
+    card.append(head);
+
+    card.append(el('p', 'body', p.text));
+    const tile = el('div', 'tile', TOPICS[p.topic] || '✨');
+    tile.dataset.topic = p.topic;
+    tile.setAttribute('aria-hidden', 'true');
+    card.append(tile);
+
+    const isLiked = likedIds.has(p.id);
+    const actions = el('div', 'actions');
+    const like = el('button', 'act', (isLiked ? '♥ ' : '♡ ') + p.likes);
+    like.type = 'button';
+    like.dataset.action = 'like';
+    like.dataset.id = p.id;
+    like.setAttribute('aria-pressed', String(isLiked));
+    like.setAttribute('aria-label', (isLiked ? 'إلغاء الإعجاب' : 'إعجاب') + '، ' + p.likes);
+    like.disabled = !me;
+
+    const cm = el('button', 'act', '💬 ' + p.comments.length);
+    cm.type = 'button';
+    cm.dataset.action = 'comments';
+    cm.dataset.id = p.id;
+    cm.setAttribute('aria-expanded', String(openComments.has(p.id)));
+    actions.append(like, cm);
+
+    if (!mine && me) {
+      const reported = reportedByMe.has(p.id);
+      const rep = el('button', 'act', reported ? 'تم الإبلاغ' : '🚩 إبلاغ');
+      rep.type = 'button';
+      rep.dataset.action = 'report';
+      rep.dataset.id = p.id;
+      rep.disabled = reported;
+      actions.append(rep);
+    }
+    card.append(actions);
+
+    if (isMod) card.append(modBox(p));
+    if (openComments.has(p.id)) card.append(commentsBox(p));
+    return card;
+  }
+
+  function modBox(p) {
+    const box = el('div', 'mod');
+    box.append(el('span', 'count', 'بلاغات: ' + (reportCounts.get(p.id) || 0)));
+    const hb = el('button', 'act', p.hidden ? 'إظهار المنشور' : 'إخفاء المنشور');
+    hb.type = 'button';
+    hb.dataset.action = p.hidden ? 'unhide' : 'hide';
+    hb.dataset.id = p.id;
+    box.append(hb);
+    const del = el('button', 'act danger', pendingDelete === p.id ? 'تأكيد الحذف النهائي' : 'حذف');
+    del.type = 'button';
+    del.dataset.action = pendingDelete === p.id ? 'delete-confirm' : 'delete';
+    del.dataset.id = p.id;
+    box.append(del);
+    return box;
+  }
+
+  function commentsBox(p) {
+    const box = el('div', 'comments');
+    if (p.comments.length === 0) box.append(el('p', 'muted', 'لا توجد تعليقات بعد. كن أول من يعلّق.'));
+    p.comments.forEach((c) => {
+      const row = el('p', 'comment');
+      const who = me && c.authorId === me.id ? 'أنت' : (c.name || 'عضو');
+      row.append(el('strong', '', who + ': '), document.createTextNode(c.text));
+      box.append(row);
+    });
+    if (me) {
+      const form = el('form', 'cform');
+      form.dataset.id = p.id;
+      const input = el('input');
+      input.name = 'c';
+      input.maxLength = 200;
+      input.placeholder = 'اكتب تعليقاً';
+      input.setAttribute('aria-label', 'تعليق');
+      const btn = el('button', 'primary', 'نشر');
+      btn.type = 'submit';
+      form.append(input, btn);
+      box.append(form);
+    } else {
+      box.append(el('p', 'muted', 'سجّل الدخول للتعليق.'));
+    }
+    return box;
+  }
+
+  function emptyBox(icon, title, text) {
+    const b = el('div', 'empty');
+    b.append(el('span', 'big-ico', icon), el('strong', '', title), el('span', '', text));
+    return b;
+  }
+
+  function renderFeed() {
+    const list = posts.filter((p) => !p.hidden || (me && me.isMod));
+    if (!loaded) $('#feedList').replaceChildren(el('div', 'skeleton'));
+    else if (list.length === 0) $('#feedList').replaceChildren(emptyBox('✦', 'لا توجد منشورات بعد', 'كن أول من يشارك.'));
+    else $('#feedList').replaceChildren(...list.map(postCard));
+  }
+
+  function renderDiscover() {
+    $('#chips').replaceChildren(...['الكل', ...Object.keys(TOPICS)].map((t) => {
+      const b = el('button', 'chip', t === 'الكل' ? t : TOPICS[t] + ' ' + t);
+      b.type = 'button';
+      b.dataset.topic = t;
+      b.setAttribute('aria-pressed', String(t === topicFilter));
+      return b;
+    }));
+    const base = posts.filter((p) => !p.hidden || (me && me.isMod));
+    const list = topicFilter === 'الكل' ? base : base.filter((p) => p.topic === topicFilter);
+    if (!loaded) $('#discoverList').replaceChildren(el('div', 'skeleton'));
+    else if (list.length === 0) $('#discoverList').replaceChildren(emptyBox('◎', 'لا توجد منشورات هنا', 'جرّب موضوعاً آخر.'));
+    else $('#discoverList').replaceChildren(...list.map(postCard));
+  }
+
+  function renderProfile() {
+    if (!me) return;
+    $('#meName').textContent = me.name;
+    $('#meEmail').textContent = me.email;
+    const av = $('#meAvatar');
+    av.textContent = initial(me.name);
+    av.style.background = 'var(--accent)';
+    const mine = posts.filter(isMine);
+    $('#statPosts').textContent = String(mine.length);
+    $('#statLikes').textContent = String(mine.reduce((s, p) => s + p.likes, 0));
+    if (mine.length === 0) $('#myList').replaceChildren(emptyBox('✎', 'لم تنشر شيئاً بعد', 'منشوراتك ستظهر هنا.'));
+    else $('#myList').replaceChildren(...mine.map(postCard));
+  }
+
+  function renderChrome() {
+    const b = $('#badge');
+    if (!me) { b.textContent = 'زائر'; b.className = 'pill'; }
+    else if (me.isMod) { b.textContent = 'مشرف'; b.className = 'pill admin'; }
+    else { b.textContent = me.name; b.className = 'pill'; }
+
+    $('#publishBtn').disabled = !me;
+    $('#composeErr').textContent = me ? '' : 'سجّل الدخول لتنشر.';
+  }
+
+  function render() {
+    renderChrome();
+    renderFeed();
+    renderDiscover();
+    renderProfile();
+  }
+
+  // الزائر يتصفح المنشورات، وشاشة الدخول تظهر فوقها عند الحاجة
+  function setView(v) {
+    if (v === 'profile' && !me) v = 'feed';
+    if (v === 'compose' && !me) { $('#v-auth').hidden = false; v = 'feed'; }
+    currentView = v;
+    ['feed', 'discover', 'compose', 'profile'].forEach((n) => { $('#v-' + n).hidden = n !== v; });
+    document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-current', t.dataset.view === v ? 'page' : 'false'));
+    render();
+    window.scrollTo({ top: 0 });
+  }
+
+  // ---------- الإجراءات ----------
+  async function publish(f) {
+    const body = f.elements.body.value.trim();
+    const topic = f.elements.topic.value;
+    const err = $('#composeErr');
+    if (!me) { err.textContent = 'سجّل الدخول لتنشر.'; return; }
+    if (!body) { err.textContent = 'اكتب شيئاً قبل النشر.'; return; }
+    if (body.length > MAX_TEXT) { err.textContent = 'المنشور أطول من ' + MAX_TEXT + ' حرف.'; return; }
+    err.textContent = '';
+    $('#publishBtn').disabled = true;
+    const { error } = await sb.from('posts').insert({ author_id: me.id, topic: topic, body: body });
+    $('#publishBtn').disabled = !me;
+    if (error) { err.textContent = friendly(error); return; }
+    f.reset();
+    $('#counter').textContent = '0 / ' + MAX_TEXT;
+    await loadData();
+    setView('feed');
+  }
+
+  async function toggleLike(id) {
+    if (!me) return;
+    const was = likedIds.has(id);
+    const q = was
+      ? sb.from('likes').delete().eq('post_id', id).eq('user_id', me.id)
+      : sb.from('likes').insert({ post_id: id, user_id: me.id });
+    const { error } = await q;
+    if (error) { setStatus(friendly(error)); return; }
+    await loadData();
+  }
+
+  async function addComment(id, text) {
+    if (!me) return;
+    const { error } = await sb.from('comments').insert({ post_id: id, author_id: me.id, body: text.slice(0, 200) });
+    if (error) { setStatus(friendly(error)); return; }
+    await loadData();
+  }
+
+  async function report(id) {
+    if (!me || reportedByMe.has(id)) return;
+    const { error } = await sb.from('reports').insert({ post_id: id, reporter_id: me.id, reason: REPORT_REASON });
+    if (error && error.code !== '23505') { setStatus(friendly(error)); return; }
+    setStatus('تم إرسال البلاغ. شكراً لك.');
+    await loadData();
+  }
+
+  async function setHidden(id, hidden) {
+    if (!me || !me.isMod) return;
+    const { error } = await sb.from('posts').update({ hidden: hidden }).eq('id', id);
+    if (error) { setStatus(friendly(error)); return; }
+    await loadData();
+  }
+
+  async function removePost(id) {
+    if (!me) return;
+    const { error } = await sb.from('posts').delete().eq('id', id);
+    pendingDelete = null;
+    if (error) { setStatus(friendly(error)); render(); return; }
+    await loadData();
+  }
+
+  // ---------- الدخول والخروج ----------
+  function setAuthMode(mode) {
+    authMode = mode;
+    $('#tabIn').setAttribute('aria-selected', String(mode === 'in'));
+    $('#tabUp').setAttribute('aria-selected', String(mode === 'up'));
+    $('#nameLabel').hidden = mode !== 'up';
+    $('#authBtn').textContent = mode === 'in' ? 'دخول' : 'إنشاء الحساب';
+    $('#authErr').textContent = '';
+    $('#authForm').elements.password.autocomplete = mode === 'in' ? 'current-password' : 'new-password';
+  }
+
+  async function submitAuth(f) {
+    const email = f.elements.email.value.trim();
+    const password = f.elements.password.value;
+    const name = f.elements.name.value.trim();
+    const err = $('#authErr');
+    err.textContent = '';
+    if (authMode === 'up' && (name.length < 2 || name.length > 30)) {
+      err.textContent = 'الاسم الظاهر يجب أن يكون بين 2 و30 حرفاً.';
+      return;
+    }
+    $('#authBtn').disabled = true;
+    try {
+      if (authMode === 'in') {
+        const { error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) { err.textContent = friendly(error); return; }
+      } else {
+        const { data, error } = await sb.auth.signUp({
+          email, password, options: { data: { display_name: name } }
+        });
+        if (error) { err.textContent = friendly(error); return; }
+        if (!data.session) {
+          err.textContent = 'أرسلنا رابط التأكيد إلى بريدك. افتحه ثم عد لتسجيل الدخول.';
+          return;
+        }
+      }
+      f.reset();
+      await refresh();
+    } finally {
+      $('#authBtn').disabled = false;
+    }
+  }
+
+  async function refresh() {
+    await loadMe();
+    $('#v-auth').hidden = !!me;
+    $('#tabNav').hidden = false;
+    $('#appMain').hidden = false;
+    await loadData();
+    setView(currentView);
+  }
+
+  // ---------- ربط الأحداث ----------
+  $('#topicSel').replaceChildren(...Object.keys(TOPICS).map((t) => {
+    const o = el('option', '', TOPICS[t] + ' ' + t);
+    o.value = t;
+    return o;
+  }));
+
+  document.querySelector('#composer textarea').addEventListener('input', (e) => {
+    $('#counter').textContent = e.target.value.length + ' / ' + MAX_TEXT;
+  });
+
+  document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => setAuthMode(b.dataset.mode)));
+
+  $('#logoutBtn').addEventListener('click', async () => {
+    await sb.auth.signOut();
+    me = null;
+    await refresh();
+  });
+
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-action],[data-view],[data-topic]');
+    if (!t || t.disabled) return;
+    if (t.dataset.view) { setView(t.dataset.view); return; }
+    if (t.dataset.topic) { topicFilter = t.dataset.topic; renderDiscover(); return; }
+    const id = t.dataset.id;
+    switch (t.dataset.action) {
+      case 'like': toggleLike(id); break;
+      case 'comments':
+        if (openComments.has(id)) openComments.delete(id); else openComments.add(id);
+        render();
+        break;
+      case 'report': report(id); break;
+      case 'hide': setHidden(id, true); break;
+      case 'unhide': setHidden(id, false); break;
+      case 'delete': pendingDelete = id; render(); break;
+      case 'delete-confirm': removePost(id); break;
+    }
+  });
+
+  document.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.target;
+    if (f.id === 'composer') { publish(f); return; }
+    if (f.id === 'authForm') { submitAuth(f); return; }
+    if (f.classList.contains('cform')) {
+      const v = f.elements.c.value.trim();
+      if (!v) return;
+      addComment(f.dataset.id, v).then(() => f.reset());
+    }
+  });
+
+  sb.auth.onAuthStateChange((event) => {
+    if (event === 'SIGNED_OUT') { me = null; }
+  });
+
+  setAuthMode('in');
+  refresh();
+})();
+</script>
+</body>
+</html>
