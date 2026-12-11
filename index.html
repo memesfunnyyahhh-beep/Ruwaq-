@@ -312,9 +312,9 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
 
   async function loadData() {
     const [postsRes, commentsRes, likesRes, repRes] = await Promise.all([
-      sb.from('posts').select('id,author_id,topic,body,likes_count,hidden,created_at,profiles(display_name)')
+      sb.from('posts').select('id,author_id,topic,body,likes_count,hidden,created_at,profiles!posts_author_id_fkey(display_name)')
         .order('created_at', { ascending: false }).limit(200),
-      sb.from('comments').select('id,post_id,author_id,body,created_at,profiles(display_name)')
+      sb.from('comments').select('id,post_id,author_id,body,created_at,profiles!comments_author_id_fkey(display_name)')
         .order('created_at', { ascending: true }).limit(1000),
       me ? sb.from('likes').select('post_id').eq('user_id', me.id) : Promise.resolve({ data: [] }),
       me ? sb.from('reports').select('post_id,reporter_id') : Promise.resolve({ data: [] })
