@@ -49,7 +49,7 @@ h1, h2, h3, strong { font-family: 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', sa
 .top-end { display: flex; align-items: center; gap: 8px; }
 .pill { font-size: 12px; font-weight: 600; background: var(--accent-soft); color: var(--accent); padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
 .pill.admin { background: var(--accent); color: #fff; }
-.lang-btn { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.lang-btn { width: auto; background: var(--surface); border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 
 .status { color: var(--warn); font-size: 14px; margin: 0 0 12px; background: var(--surface-2); border-radius: 14px; padding: 10px 14px; }
 .status:empty { display: none; }
@@ -154,7 +154,7 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
       <h1 data-i18n="brand">رواق</h1>
     </div>
     <div class="top-end">
-      <button id="langBtn" class="lang-btn" type="button">English</button>
+      <select id="langSel" class="lang-btn" aria-label="Language"></select>
       <span id="badge" class="pill">زائر</span>
     </div>
   </header>
@@ -257,7 +257,9 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
   const TOPICS = { 'طبخ': '🍲', 'سفر': '🌍', 'كتب': '📚', 'تقنية': '💻', 'أخرى': '✨' };
   const TOPIC_LABELS = {
     ar: { 'طبخ': 'طبخ', 'سفر': 'سفر', 'كتب': 'كتب', 'تقنية': 'تقنية', 'أخرى': 'أخرى' },
-    en: { 'طبخ': 'Cooking', 'سفر': 'Travel', 'كتب': 'Books', 'تقنية': 'Tech', 'أخرى': 'Other' }
+    en: { 'طبخ': 'Cooking', 'سفر': 'Travel', 'كتب': 'Books', 'تقنية': 'Tech', 'أخرى': 'Other' },
+    fr: { 'طبخ': 'Cuisine', 'سفر': 'Voyage', 'كتب': 'Livres', 'تقنية': 'Tech', 'أخرى': 'Autre' },
+    es: { 'طبخ': 'Cocina', 'سفر': 'Viajes', 'كتب': 'Libros', 'تقنية': 'Tecnología', 'أخرى': 'Otro' }
   };
   const AVATAR_COLORS = ['#ff2442', '#3f6b4e', '#6d5a9e', '#2f6f8f', '#8a6d1f', '#a1475b'];
   const MAX_TEXT = 600;
@@ -320,11 +322,71 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
       registered: 'This email is already registered.', pwWeak: 'Password is too short or weak. Use at least 8 characters.',
       emailBad: 'Check the email format.', netErr: 'Connection failed. Check your internet and try again.',
       noAction: 'This action cannot be done.', generic: 'Could not complete the request now. Try again.'
+    },
+    fr: {
+      brand: 'Ruwaq', langSwitch: '', guest: 'Invité', mod: 'Modérateur', member: 'Membre', you: 'Vous',
+      authTitle: 'Bienvenue sur Ruwaq', authSub: 'Créez un compte pour publier et interagir. Tout le monde peut parcourir les publications.',
+      tabIn: 'Connexion', tabUp: 'Inscription', nameLbl: "Nom d'affichage", namePh: 'ex. Sara',
+      emailLbl: 'E-mail', passLbl: 'Mot de passe', passPh: 'Au moins 8 caractères',
+      login: 'Se connecter', signup: 'Créer un compte', nameLen: "Le nom d'affichage doit comporter entre 2 et 30 caractères.",
+      confirmSent: 'Nous avons envoyé un lien de confirmation à votre e-mail. Ouvrez-le, puis revenez vous connecter.',
+      navFeed: 'Accueil', navDiscover: 'Découvrir', navPublish: 'Publier', navProfile: 'Profil',
+      allTopics: 'Tous', topicsLbl: 'Sujets', latest: 'Dernières publications',
+      share: '📋 Partager Ruwaq avec vos amis', shareText: "Essayez Ruwaq, une plateforme de partage en arabe : publications par sujet, j'aime et commentaires.",
+      copied: 'Lien copié. Partagez-le avec vos amis.', shareErr: "Impossible d'ouvrir le partage ou de copier sur ce navigateur.",
+      discoverTitle: 'Découvrir par sujet', searchPh: 'Rechercher des publications ou des noms', searchAria: 'Rechercher des publications',
+      newPost: 'Nouvelle publication', topicLbl: 'Sujet', bodyLbl: 'Que voulez-vous partager ?', bodyPh: 'Partagez votre expérience ou un conseil...',
+      publish: 'Publier', postBtn: 'Publier', meDefault: 'Mon compte', statPosts: 'Publications', statLikes: "J'aime", statComments: 'Commentaires',
+      logout: 'Se déconnecter', myPosts: 'Mes publications', hiddenTag: 'Masqué',
+      like: "J'aime", unlike: "Retirer le j'aime", reported: 'Signalé', report: '🚩 Signaler', reportsCount: 'Signalements : ',
+      hide: 'Masquer la publication', unhide: 'Afficher la publication', del: 'Supprimer', confirmDel: 'Confirmer la suppression définitive',
+      noComments: "Aucun commentaire pour l'instant. Soyez le premier à commenter.", loginToComment: 'Connectez-vous pour commenter.',
+      commentPh: 'Écrire un commentaire', commentAria: 'Commentaire',
+      feedEmptyT: 'Aucune publication pour le moment', feedEmptyX: 'Soyez le premier à partager.',
+      discEmptyT: 'Aucune publication ici', discEmptyX: 'Essayez un autre sujet.',
+      myEmptyT: "Vous n'avez encore rien publié", myEmptyX: 'Vos publications apparaîtront ici.',
+      loginToPost: 'Connectez-vous pour publier.', emptyBody: "Écrivez quelque chose avant de publier.", tooLong: 'La publication dépasse {n} caractères.',
+      reportSent: 'Signalement envoyé. Merci.', loadErr: 'Impossible de charger les publications : ',
+      dupe: 'Vous avez déjà fait cela.', noPerm: "Vous n'avez pas l'autorisation pour cette action.", badLogin: 'E-mail ou mot de passe incorrect.',
+      registered: 'Cet e-mail est déjà enregistré.', pwWeak: 'Mot de passe trop court ou faible. Utilisez au moins 8 caractères.',
+      emailBad: "Vérifiez le format de l'e-mail.", netErr: 'Connexion impossible. Vérifiez votre Internet et réessayez.',
+      noAction: 'Cette action est impossible.', generic: 'Impossible de traiter la demande pour le moment. Réessayez.'
+    },
+    es: {
+      brand: 'Ruwaq', langSwitch: '', guest: 'Invitado', mod: 'Moderador', member: 'Miembro', you: 'Tú',
+      authTitle: 'Bienvenido a Ruwaq', authSub: 'Crea una cuenta para publicar e interactuar. Cualquiera puede ver las publicaciones.',
+      tabIn: 'Iniciar sesión', tabUp: 'Cuenta nueva', nameLbl: 'Nombre visible', namePh: 'ej. Sara',
+      emailLbl: 'Correo electrónico', passLbl: 'Contraseña', passPh: 'Mínimo 8 caracteres',
+      login: 'Entrar', signup: 'Crear cuenta', nameLen: 'El nombre visible debe tener entre 2 y 30 caracteres.',
+      confirmSent: 'Enviamos un enlace de confirmación a tu correo. Ábrelo y luego vuelve a iniciar sesión.',
+      navFeed: 'Inicio', navDiscover: 'Explorar', navPublish: 'Publicar', navProfile: 'Perfil',
+      allTopics: 'Todos', topicsLbl: 'Temas', latest: 'Últimas publicaciones',
+      share: '📋 Comparte Ruwaq con tus amigos', shareText: 'Prueba Ruwaq, una plataforma para compartir en árabe: publicaciones por tema, me gusta y comentarios.',
+      copied: 'Enlace copiado. Compártelo con tus amigos.', shareErr: 'No se pudo abrir el uso compartido ni copiar en este navegador.',
+      discoverTitle: 'Explorar por tema', searchPh: 'Buscar publicaciones o nombres', searchAria: 'Buscar publicaciones',
+      newPost: 'Nueva publicación', topicLbl: 'Tema', bodyLbl: '¿Qué quieres compartir?', bodyPh: 'Comparte tu experiencia o un consejo...',
+      publish: 'Publicar', postBtn: 'Publicar', meDefault: 'Mi cuenta', statPosts: 'Publicaciones', statLikes: 'Me gusta', statComments: 'Comentarios',
+      logout: 'Cerrar sesión', myPosts: 'Mis publicaciones', hiddenTag: 'Oculta',
+      like: 'Me gusta', unlike: 'Quitar me gusta', reported: 'Reportado', report: '🚩 Reportar', reportsCount: 'Reportes: ',
+      hide: 'Ocultar publicación', unhide: 'Mostrar publicación', del: 'Eliminar', confirmDel: 'Confirmar eliminación definitiva',
+      noComments: 'Aún no hay comentarios. Sé el primero en comentar.', loginToComment: 'Inicia sesión para comentar.',
+      commentPh: 'Escribe un comentario', commentAria: 'Comentario',
+      feedEmptyT: 'Aún no hay publicaciones', feedEmptyX: 'Sé el primero en compartir.',
+      discEmptyT: 'No hay publicaciones aquí', discEmptyX: 'Prueba otro tema.',
+      myEmptyT: 'Aún no has publicado nada', myEmptyX: 'Tus publicaciones aparecerán aquí.',
+      loginToPost: 'Inicia sesión para publicar.', emptyBody: 'Escribe algo antes de publicar.', tooLong: 'La publicación supera los {n} caracteres.',
+      reportSent: 'Reporte enviado. Gracias.', loadErr: 'No se pudieron cargar las publicaciones: ',
+      dupe: 'Ya hiciste eso.', noPerm: 'No tienes permiso para esta acción.', badLogin: 'Correo o contraseña incorrectos.',
+      registered: 'Este correo ya está registrado.', pwWeak: 'La contraseña es corta o débil. Usa al menos 8 caracteres.',
+      emailBad: 'Revisa el formato del correo electrónico.', netErr: 'Error de conexión. Revisa tu internet e inténtalo de nuevo.',
+      noAction: 'Esta acción no se puede realizar.', generic: 'No se pudo completar la solicitud. Inténtalo de nuevo.'
     }
   };
 
+  const LANG_NAMES = { ar: 'العربية', en: 'English', fr: 'Français', es: 'Español' };
+  const DATE_LOCALES = { ar: 'ar-DZ', en: 'en-US', fr: 'fr-FR', es: 'es-ES' };
   let lang = 'ar';
-  try { const saved = localStorage.getItem('ruwaq-lang'); if (saved === 'en' || saved === 'ar') lang = saved; } catch (e) {}
+  try { const saved = localStorage.getItem('ruwaq-lang'); if (LANG_NAMES[saved]) lang = saved; } catch (e) {}
 
   function t(k, vars) {
     let s = STR[lang][k] !== undefined ? STR[lang][k] : STR.ar[k];
@@ -381,7 +443,7 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
   }
   function initial(name) { return (name || 'ع').trim().charAt(0) || 'ع'; }
   function formatDate(iso) {
-    try { return new Date(iso).toLocaleDateString(lang === 'ar' ? 'ar-DZ' : 'en-US', { day: 'numeric', month: 'long' }); } catch (e) { return ''; }
+    try { return new Date(iso).toLocaleDateString(DATE_LOCALES[lang], { day: 'numeric', month: 'long' }); } catch (e) { return ''; }
   }
 
   function isMine(p) { return !!me && p.authorId === me.id; }
@@ -394,7 +456,13 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
     document.querySelectorAll('[data-i18n]').forEach((e) => { e.textContent = t(e.dataset.i18n); });
     document.querySelectorAll('[data-i18n-ph]').forEach((e) => { e.placeholder = t(e.dataset.i18nPh); });
     document.querySelectorAll('[data-i18n-aria]').forEach((e) => { e.setAttribute('aria-label', t(e.dataset.i18nAria)); });
-    $('#langBtn').textContent = t('langSwitch');
+    const ls = $('#langSel');
+    ls.replaceChildren(...Object.keys(LANG_NAMES).map((c) => {
+      const o = el('option', '', LANG_NAMES[c]);
+      o.value = c;
+      return o;
+    }));
+    ls.value = lang;
     const sel = $('#topicSel');
     const current = sel.value || 'طبخ';
     sel.replaceChildren(...TOPIC_KEYS.map((k) => {
@@ -778,7 +846,7 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
 
   document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => setAuthMode(b.dataset.mode)));
 
-  $('#langBtn').addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar'));
+  $('#langSel').addEventListener('change', (e) => setLang(e.target.value));
 
   $('#logoutBtn').addEventListener('click', async () => {
     await sb.auth.signOut();
