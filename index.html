@@ -112,6 +112,10 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .chip { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 15px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--ink); }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.cat-tabs { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px 14px; padding: 4px 16px 6px; scrollbar-width: none; }
+.cat-tabs::-webkit-scrollbar { display: none; }
+.cat-tab { flex: none; background: none; border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; font-size: 15px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.cat-tab[aria-pressed="true"] { background: var(--surface-2); color: var(--ink); font-weight: 700; }
 
 .profile-card { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; background: linear-gradient(135deg, var(--accent-soft), var(--surface) 70%); }
 .profile-card > div { min-width: 0; }
@@ -180,6 +184,7 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
 
   <main id="appMain" hidden>
     <section id="v-feed" aria-label="الرئيسية">
+      <div id="feedChips" class="cat-tabs" role="group" aria-label="المواضيع"></div>
       <h2 class="sec">آخر المنشورات</h2>
       <button id="shareBtn" class="ghost wide share-btn" type="button">📋 شارك رواق مع أصدقائك</button>
       <div id="feedList"></div>
@@ -468,22 +473,30 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
     return b;
   }
 
+  function visiblePosts() { return posts.filter((p) => !p.hidden || (me && me.isMod)); }
+
+  function renderChips(sel, cls) {
+    $(sel).replaceChildren(...['الكل', ...Object.keys(TOPICS)].map((t) => {
+      const b = el('button', cls, cls === 'chip' && t !== 'الكل' ? TOPICS[t] + ' ' + t : t);
+      b.type = 'button';
+      b.dataset.topic = t;
+      b.setAttribute('aria-pressed', String(t === topicFilter));
+      return b;
+    }));
+  }
+
   function renderFeed() {
-    const list = posts.filter((p) => !p.hidden || (me && me.isMod));
+    renderChips('#feedChips', 'cat-tab');
+    const base = visiblePosts();
+    const list = topicFilter === 'الكل' ? base : base.filter((p) => p.topic === topicFilter);
     if (!loaded) $('#feedList').replaceChildren(el('div', 'skeleton'));
     else if (list.length === 0) $('#feedList').replaceChildren(emptyBox('✦', 'لا توجد منشورات بعد', 'كن أول من يشارك.'));
     else $('#feedList').replaceChildren(...list.map(postCard));
   }
 
   function renderDiscover() {
-    $('#chips').replaceChildren(...['الكل', ...Object.keys(TOPICS)].map((t) => {
-      const b = el('button', 'chip', t === 'الكل' ? t : TOPICS[t] + ' ' + t);
-      b.type = 'button';
-      b.dataset.topic = t;
-      b.setAttribute('aria-pressed', String(t === topicFilter));
-      return b;
-    }));
-    const base = posts.filter((p) => !p.hidden || (me && me.isMod));
+    renderChips('#chips', 'chip');
+    const base = visiblePosts();
     const byTopic = topicFilter === 'الكل' ? base : base.filter((p) => p.topic === topicFilter);
     const list = searchQuery
       ? byTopic.filter((p) => p.text.toLowerCase().includes(searchQuery) || p.authorName.toLowerCase().includes(searchQuery))
@@ -671,7 +684,7 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
     const t = e.target.closest('[data-action],[data-view],[data-topic]');
     if (!t || t.disabled) return;
     if (t.dataset.view) { setView(t.dataset.view); return; }
-    if (t.dataset.topic) { topicFilter = t.dataset.topic; renderDiscover(); return; }
+    if (t.dataset.topic) { topicFilter = t.dataset.topic; render(); return; }
     const id = t.dataset.id;
     switch (t.dataset.action) {
       case 'like': toggleLike(id); break;
