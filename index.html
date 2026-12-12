@@ -277,8 +277,7 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
     if (msg.includes('email')) return 'تحقق من صيغة البريد الإلكتروني.';
     if (msg.includes('network') || msg.includes('fetch')) return 'تعذّر الاتصال. تحقق من الإنترنت وحاول مجدداً.';
     if (msg.includes('الإخفاء') || msg.includes('عداد')) return 'لا يمكن تنفيذ هذا الإجراء.';
-    // مؤقتاً: نعرض نص الخطأ الفعلي لتشخيص المشكلة
-    return 'تفاصيل الخطأ: ' + (err && err.message ? err.message : JSON.stringify(err || {}));
+    return 'تعذّر تنفيذ الطلب الآن. حاول مرة أخرى.';
   }
 
   function colorFor(id) {
