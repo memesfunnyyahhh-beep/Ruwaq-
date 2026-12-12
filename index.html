@@ -116,7 +116,11 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
 .profile-card { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; background: linear-gradient(135deg, var(--accent-soft), var(--surface) 70%); }
 .profile-card > div { min-width: 0; }
 .profile-card p { margin: 2px 0 0; }
-.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+.stats > div { padding: 14px 8px; }
+.stats strong { font-size: 22px; }
+.share-btn { margin-bottom: 14px; }
+.search { margin-bottom: 14px; }
 .stats > div { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; text-align: center; box-shadow: var(--shadow); }
 .stats strong { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
 .stats small { color: var(--muted); font-size: 13px; }
@@ -177,11 +181,13 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
   <main id="appMain" hidden>
     <section id="v-feed" aria-label="الرئيسية">
       <h2 class="sec">آخر المنشورات</h2>
+      <button id="shareBtn" class="ghost wide share-btn" type="button">📋 شارك رواق مع أصدقائك</button>
       <div id="feedList"></div>
     </section>
 
     <section id="v-discover" aria-label="اكتشف" hidden>
       <h2 class="sec">اكتشف حسب الموضوع</h2>
+      <input id="searchBox" class="search" type="search" placeholder="ابحث في المنشورات أو بالاسم" aria-label="بحث في المنشورات">
       <div id="chips" class="chips"></div>
       <div id="discoverList"></div>
     </section>
@@ -212,6 +218,7 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
       <div class="stats">
         <div><strong id="statPosts">0</strong><small>منشورات</small></div>
         <div><strong id="statLikes">0</strong><small>إعجابات</small></div>
+        <div><strong id="statComments">0</strong><small>تعليقات</small></div>
       </div>
       <button id="logoutBtn" class="ghost wide" type="button" style="margin-bottom:22px">تسجيل الخروج</button>
       <h2 class="sec">منشوراتي</h2>
@@ -256,6 +263,7 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
   let authMode = 'in';
   let loaded = false;
   let currentView = 'feed';
+  let searchQuery = '';
 
   const $ = (s) => document.querySelector(s);
   function el(tag, cls, text) {
@@ -476,7 +484,10 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
       return b;
     }));
     const base = posts.filter((p) => !p.hidden || (me && me.isMod));
-    const list = topicFilter === 'الكل' ? base : base.filter((p) => p.topic === topicFilter);
+    const byTopic = topicFilter === 'الكل' ? base : base.filter((p) => p.topic === topicFilter);
+    const list = searchQuery
+      ? byTopic.filter((p) => p.text.toLowerCase().includes(searchQuery) || p.authorName.toLowerCase().includes(searchQuery))
+      : byTopic;
     if (!loaded) $('#discoverList').replaceChildren(el('div', 'skeleton'));
     else if (list.length === 0) $('#discoverList').replaceChildren(emptyBox('◎', 'لا توجد منشورات هنا', 'جرّب موضوعاً آخر.'));
     else $('#discoverList').replaceChildren(...list.map(postCard));
@@ -492,6 +503,7 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
     const mine = posts.filter(isMine);
     $('#statPosts').textContent = String(mine.length);
     $('#statLikes').textContent = String(mine.reduce((s, p) => s + p.likes, 0));
+    $('#statComments').textContent = String(mine.reduce((s, p) => s + p.comments.length, 0));
     if (mine.length === 0) $('#myList').replaceChildren(emptyBox('✎', 'لم تنشر شيئاً بعد', 'منشوراتك ستظهر هنا.'));
     else $('#myList').replaceChildren(...mine.map(postCard));
   }
@@ -684,6 +696,26 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
       const v = f.elements.c.value.trim();
       if (!v) return;
       addComment(f.dataset.id, v).then(() => f.reset());
+    }
+  });
+
+  $('#searchBox').addEventListener('input', (e) => {
+    searchQuery = e.target.value.trim().toLowerCase();
+    renderDiscover();
+  });
+
+  $('#shareBtn').addEventListener('click', async () => {
+    const url = 'https://memesfunnyyahhh-beep.github.io/Ruwaq-/';
+    const text = 'جرّب منصة رواق للمشاركة بالعربية: منشورات حسب المواضيع، وإعجابات وتعليقات.';
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'رواق', text: text, url: url });
+      } else {
+        await navigator.clipboard.writeText(text + '\n' + url);
+        setStatus('تم نسخ الرابط. شاركه مع أصدقائك.');
+      }
+    } catch (e) {
+      if (e && e.name !== 'AbortError') setStatus('تعذّر فتح المشاركة أو النسخ على هذا المتصفح.');
     }
   });
 
