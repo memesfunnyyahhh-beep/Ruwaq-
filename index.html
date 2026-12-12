@@ -9,29 +9,29 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #f5efe6; --surface: #fffcf7; --surface-2: #f1eadf; --ink: #1c1a17; --muted: #6e665a;
-  --line: #e4dccd; --accent: #c2410c; --accent-ink: #ffffff; --accent-soft: #fbe3d1;
-  --sage: #3f6b4e; --warn: #9a3412;
-  --shadow: 0 1px 2px rgba(28,26,23,.06), 0 8px 24px rgba(28,26,23,.05);
-  --radius: 20px;
+  --bg: #ffffff; --surface: #ffffff; --surface-2: #f5f5f5; --ink: #1f1f1f; --muted: #8a8a8a;
+  --line: #eeeeee; --accent: #ff2442; --accent-ink: #ffffff; --accent-soft: #ffeef1;
+  --sage: #ff2442; --warn: #d61f3a;
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 14px rgba(0,0,0,.05);
+  --radius: 16px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #14120e; --surface: #1d1a15; --surface-2: #26221b; --ink: #f4eee4; --muted: #a69d8f;
-    --line: #36311a; --accent: #fb923c; --accent-ink: #1a1207; --accent-soft: #3a2a1c;
-    --sage: #8fbf9d; --warn: #fdba74; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.25);
+    --bg: #121212; --surface: #1c1c1c; --surface-2: #262626; --ink: #f2f2f2; --muted: #9a9a9a;
+    --line: #2e2e2e; --accent: #ff4d66; --accent-ink: #ffffff; --accent-soft: #3a1820;
+    --sage: #ff4d66; --warn: #ff8a9a; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.25);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #14120e; --surface: #1d1a15; --surface-2: #26221b; --ink: #f4eee4; --muted: #a69d8f;
-  --line: #36311a; --accent: #fb923c; --accent-ink: #1a1207; --accent-soft: #3a2a1c;
-  --sage: #8fbf9d; --warn: #fdba74; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.25);
+  --bg: #121212; --surface: #1c1c1c; --surface-2: #262626; --ink: #f2f2f2; --muted: #9a9a9a;
+  --line: #2e2e2e; --accent: #ff4d66; --accent-ink: #ffffff; --accent-soft: #3a1820;
+  --sage: #ff4d66; --warn: #ff8a9a; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.25);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
 body {
-  margin: 0; background: var(--bg); color: var(--ink); direction: rtl;
+  margin: 0; background: var(--bg); color: var(--ink);
   font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 15px; line-height: 1.65;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   -webkit-font-smoothing: antialiased;
@@ -44,10 +44,12 @@ h1, h2, h3, strong { font-family: 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', sa
 .app { max-width: 480px; margin: 0 auto; padding: 4px 0 120px; }
 .top { display: flex; justify-content: space-between; align-items: center; padding: 14px 2px 10px; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 10px; }
-.mark { width: 36px; height: 36px; border-radius: 12px; background: var(--sage); color: #fff; display: grid; place-items: center; font-size: 17px; }
+.mark { width: 36px; height: 36px; border-radius: 12px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 17px; }
 .brand h1 { font-size: 19px; margin: 0; font-weight: 800; }
+.top-end { display: flex; align-items: center; gap: 8px; }
 .pill { font-size: 12px; font-weight: 600; background: var(--accent-soft); color: var(--accent); padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
-.pill.admin { background: var(--sage); color: #fff; }
+.pill.admin { background: var(--accent); color: #fff; }
+.lang-btn { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 
 .status { color: var(--warn); font-size: 14px; margin: 0 0 12px; background: var(--surface-2); border-radius: 14px; padding: 10px 14px; }
 .status:empty { display: none; }
@@ -64,15 +66,15 @@ h1, h2, h3, strong { font-family: 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', sa
 .post { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
 .post.is-hidden { border-style: dashed; opacity: .8; }
 .head { display: flex; gap: 12px; align-items: center; }
-.avatar { width: 42px; height: 42px; border-radius: 14px; color: #fff; display: grid; place-items: center; font-weight: 700; flex: none; font-size: 16px; font-family: 'Noto Kufi Arabic', sans-serif; }
-.avatar.big { width: 68px; height: 68px; border-radius: 22px; font-size: 28px; }
+.avatar { width: 42px; height: 42px; border-radius: 50%; color: #fff; display: grid; place-items: center; font-weight: 700; flex: none; font-size: 16px; font-family: 'Noto Kufi Arabic', sans-serif; }
+.avatar.big { width: 68px; height: 68px; border-radius: 50%; font-size: 28px; }
 .meta { min-width: 0; line-height: 1.35; flex: 1; }
 .meta strong { font-size: 15px; font-weight: 700; }
 .meta small { color: var(--muted); font-size: 13px; }
 .hidden-tag { font-size: 12px; color: var(--warn); font-weight: 600; margin-inline-start: 6px; }
 .topic-pill { font-size: 12px; font-weight: 600; background: var(--surface-2); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
 .post p.body { margin: 12px 0 0; font-size: 15.5px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
-.tile { margin: 14px 0 6px; border-radius: 16px; aspect-ratio: 16 / 10; display: grid; place-items: center; font-size: 60px; background: linear-gradient(135deg, var(--accent-soft), var(--surface-2)); border: 1px solid var(--line); }
+.tile { margin: 14px 0 6px; border-radius: 12px; aspect-ratio: 16 / 10; display: grid; place-items: center; font-size: 60px; background: var(--surface-2); border: 1px solid var(--line); }
 .tile[data-topic="طبخ"] { background: linear-gradient(135deg, #fde2c4, #f5c99a); }
 .tile[data-topic="سفر"] { background: linear-gradient(135deg, #d9efe6, #a9d8c4); }
 .tile[data-topic="كتب"] { background: linear-gradient(135deg, #e6e0f5, #c8bde8); }
@@ -111,23 +113,21 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .chip { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 15px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--ink); }
-.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .cat-tabs { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px 14px; padding: 4px 16px 6px; scrollbar-width: none; }
 .cat-tabs::-webkit-scrollbar { display: none; }
 .cat-tab { flex: none; background: none; border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; font-size: 15px; font-weight: 600; color: var(--muted); white-space: nowrap; }
-.cat-tab[aria-pressed="true"] { background: var(--surface-2); color: var(--ink); font-weight: 700; }
+.cat-tab[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 700; }
 
 .profile-card { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; background: linear-gradient(135deg, var(--accent-soft), var(--surface) 70%); }
 .profile-card > div { min-width: 0; }
 .profile-card p { margin: 2px 0 0; }
 .stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 22px; }
-.stats > div { padding: 14px 8px; }
-.stats strong { font-size: 22px; }
+.stats > div { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px 8px; text-align: center; box-shadow: var(--shadow); }
+.stats strong { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+.stats small { color: var(--muted); font-size: 13px; }
 .share-btn { margin-bottom: 14px; }
 .search { margin-bottom: 14px; }
-.stats > div { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; text-align: center; box-shadow: var(--shadow); }
-.stats strong { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
-.stats small { color: var(--muted); font-size: 13px; }
 
 /* شاشة الدخول */
 .auth { max-width: 420px; margin: 24px auto 0; }
@@ -136,12 +136,12 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
 .auth .seg button { background: none; border: 0; border-radius: 999px; padding: 9px; cursor: pointer; font-weight: 600; color: var(--muted); }
 .auth .seg button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
 .auth form label { margin-bottom: 14px; }
-.auth form input { direction: ltr; text-align: right; }
+.auth form input { direction: ltr; text-align: start; }
 
-.tabs { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: min(480px, 100%); background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); display: flex; justify-content: space-around; gap: 4px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); }
+.tabs { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: min(480px, 100%); background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); display: flex; justify-content: space-around; gap: 4px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); }
 .tab { background: none; border: 0; color: var(--muted); cursor: pointer; display: grid; justify-items: center; gap: 2px; padding: 6px 12px; font-size: 12px; font-weight: 600; border-radius: 14px; min-width: 64px; }
 .tab .ico { font-size: 18px; line-height: 1.1; }
-.tab[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
+.tab[aria-current="page"] { color: var(--ink); }
 .tab.publish .ico { display: grid; place-items: center; width: 40px; height: 32px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-size: 20px; font-weight: 700; }
 .tabs[hidden] { display: none; }
 </style>
@@ -151,64 +151,67 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
   <header class="top">
     <div class="brand">
       <span class="mark" aria-hidden="true">✦</span>
-      <h1>رواق</h1>
+      <h1 data-i18n="brand">رواق</h1>
     </div>
-    <span id="badge" class="pill">زائر</span>
+    <div class="top-end">
+      <button id="langBtn" class="lang-btn" type="button">English</button>
+      <span id="badge" class="pill">زائر</span>
+    </div>
   </header>
   <p id="status" class="status" role="status"></p>
 
   <!-- شاشة الدخول: تظهر للزائر فقط -->
   <section id="v-auth" class="auth" hidden>
     <div class="card">
-      <h2>أهلاً بك في رواق</h2>
-      <p class="muted">سجّل حساباً لتنشر وتتفاعل. تصفّح المنشورات متاح للجميع.</p>
+      <h2 data-i18n="authTitle">أهلاً بك في رواق</h2>
+      <p class="muted" data-i18n="authSub">سجّل حساباً لتنشر وتتفاعل. تصفّح المنشورات متاح للجميع.</p>
       <div class="seg" role="tablist">
-        <button type="button" role="tab" id="tabIn" aria-selected="true" data-mode="in">تسجيل الدخول</button>
-        <button type="button" role="tab" id="tabUp" aria-selected="false" data-mode="up">حساب جديد</button>
+        <button type="button" role="tab" id="tabIn" aria-selected="true" data-mode="in" data-i18n="tabIn">تسجيل الدخول</button>
+        <button type="button" role="tab" id="tabUp" aria-selected="false" data-mode="up" data-i18n="tabUp">حساب جديد</button>
       </div>
       <form id="authForm">
-        <label id="nameLabel" hidden>الاسم الظاهر
-          <input name="name" maxlength="30" autocomplete="nickname" placeholder="مثال: سارة">
+        <label id="nameLabel" hidden><span data-i18n="nameLbl">الاسم الظاهر</span>
+          <input name="name" maxlength="30" autocomplete="nickname" data-i18n-ph="namePh" placeholder="مثال: سارة">
         </label>
-        <label>البريد الإلكتروني
+        <label><span data-i18n="emailLbl">البريد الإلكتروني</span>
           <input name="email" type="email" required autocomplete="email" placeholder="you@example.com">
         </label>
-        <label>كلمة المرور
-          <input name="password" type="password" required minlength="8" autocomplete="current-password" placeholder="8 أحرف على الأقل">
+        <label><span data-i18n="passLbl">كلمة المرور</span>
+          <input name="password" type="password" required minlength="8" autocomplete="current-password" data-i18n-ph="passPh" placeholder="8 أحرف على الأقل">
         </label>
         <p id="authErr" class="err" role="alert"></p>
-        <button id="authBtn" class="primary wide" type="submit">دخول</button>
+        <button id="authBtn" class="primary wide" type="submit" data-i18n="login">دخول</button>
       </form>
     </div>
   </section>
 
   <main id="appMain" hidden>
     <section id="v-feed" aria-label="الرئيسية">
-      <div id="feedChips" class="cat-tabs" role="group" aria-label="المواضيع"></div>
-      <h2 class="sec">آخر المنشورات</h2>
-      <button id="shareBtn" class="ghost wide share-btn" type="button">📋 شارك رواق مع أصدقائك</button>
+      <div id="feedChips" class="cat-tabs" role="group" data-i18n-aria="topicsLbl" aria-label="المواضيع"></div>
+      <h2 class="sec" data-i18n="latest">آخر المنشورات</h2>
+      <button id="shareBtn" class="ghost wide share-btn" type="button" data-i18n="share">📋 شارك رواق مع أصدقائك</button>
       <div id="feedList"></div>
     </section>
 
     <section id="v-discover" aria-label="اكتشف" hidden>
-      <h2 class="sec">اكتشف حسب الموضوع</h2>
-      <input id="searchBox" class="search" type="search" placeholder="ابحث في المنشورات أو بالاسم" aria-label="بحث في المنشورات">
+      <h2 class="sec" data-i18n="discoverTitle">اكتشف حسب الموضوع</h2>
+      <input id="searchBox" class="search" type="search" data-i18n-ph="searchPh" data-i18n-aria="searchAria" placeholder="ابحث في المنشورات أو بالاسم" aria-label="بحث في المنشورات">
       <div id="chips" class="chips"></div>
       <div id="discoverList"></div>
     </section>
 
     <section id="v-compose" aria-label="منشور جديد" hidden>
-      <h2 class="sec">منشور جديد</h2>
+      <h2 class="sec" data-i18n="newPost">منشور جديد</h2>
       <form id="composer" class="card">
-        <label>الموضوع
+        <label><span data-i18n="topicLbl">الموضوع</span>
           <select name="topic" id="topicSel"></select>
         </label>
-        <label>ماذا تريد أن تشارك؟
-          <textarea name="body" rows="5" maxlength="600" placeholder="شارك تجربتك أو نصيحتك..."></textarea>
+        <label><span data-i18n="bodyLbl">ماذا تريد أن تشارك؟</span>
+          <textarea name="body" rows="5" maxlength="600" data-i18n-ph="bodyPh" placeholder="شارك تجربتك أو نصيحتك..."></textarea>
         </label>
         <p id="counter" class="counter" aria-live="polite">0 / 600</p>
         <p id="composeErr" class="err" role="alert"></p>
-        <button id="publishBtn" class="primary wide" type="submit">نشر</button>
+        <button id="publishBtn" class="primary wide" type="submit" data-i18n="publish">نشر</button>
       </form>
     </section>
 
@@ -216,27 +219,27 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
       <div class="card profile-card">
         <div class="avatar big" id="meAvatar" aria-hidden="true">ع</div>
         <div>
-          <strong id="meName">حسابي</strong>
+          <strong id="meName" data-i18n="meDefault">حسابي</strong>
           <p class="muted" id="meEmail"></p>
         </div>
       </div>
       <div class="stats">
-        <div><strong id="statPosts">0</strong><small>منشورات</small></div>
-        <div><strong id="statLikes">0</strong><small>إعجابات</small></div>
-        <div><strong id="statComments">0</strong><small>تعليقات</small></div>
+        <div><strong id="statPosts">0</strong><small data-i18n="statPosts">منشورات</small></div>
+        <div><strong id="statLikes">0</strong><small data-i18n="statLikes">إعجابات</small></div>
+        <div><strong id="statComments">0</strong><small data-i18n="statComments">تعليقات</small></div>
       </div>
-      <button id="logoutBtn" class="ghost wide" type="button" style="margin-bottom:22px">تسجيل الخروج</button>
-      <h2 class="sec">منشوراتي</h2>
+      <button id="logoutBtn" class="ghost wide" type="button" style="margin-bottom:22px" data-i18n="logout">تسجيل الخروج</button>
+      <h2 class="sec" data-i18n="myPosts">منشوراتي</h2>
       <div id="myList"></div>
     </section>
   </main>
 </div>
 
 <nav class="tabs" id="tabNav" aria-label="التنقل الرئيسي" hidden>
-  <button class="tab" type="button" data-view="feed"><span class="ico" aria-hidden="true">⌂</span>الرئيسية</button>
-  <button class="tab" type="button" data-view="discover"><span class="ico" aria-hidden="true">◎</span>اكتشف</button>
-  <button class="tab publish" type="button" data-view="compose"><span class="ico" aria-hidden="true">＋</span>انشر</button>
-  <button class="tab" type="button" data-view="profile"><span class="ico" aria-hidden="true">◉</span>ملفي</button>
+  <button class="tab" type="button" data-view="feed"><span class="ico" aria-hidden="true">⌂</span><span data-i18n="navFeed">الرئيسية</span></button>
+  <button class="tab" type="button" data-view="discover"><span class="ico" aria-hidden="true">◎</span><span data-i18n="navDiscover">اكتشف</span></button>
+  <button class="tab publish" type="button" data-view="compose"><span class="ico" aria-hidden="true">＋</span><span data-i18n="navPublish">انشر</span></button>
+  <button class="tab" type="button" data-view="profile"><span class="ico" aria-hidden="true">◉</span><span data-i18n="navProfile">ملفي</span></button>
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -249,9 +252,87 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB2aWt6YXZocnVnc3l5Z2l5eGFqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5NDIyOTAsImV4cCI6MjExMjUxODI5MH0.uf1Zh-GVkH_8z_CQuScoyClLy3aiHi-P5ykYSFPYGQs';
   const REPORT_REASON = 'مخالف للقواعد';
 
+  // مفاتيح المواضيع في قاعدة البيانات عربية ثابتة، والعرض يتغير حسب اللغة
+  const TOPIC_KEYS = ['طبخ', 'سفر', 'كتب', 'تقنية', 'أخرى'];
   const TOPICS = { 'طبخ': '🍲', 'سفر': '🌍', 'كتب': '📚', 'تقنية': '💻', 'أخرى': '✨' };
-  const AVATAR_COLORS = ['#3f6b4e', '#c2410c', '#6d5a9e', '#2f6f8f', '#8a6d1f', '#a1475b'];
+  const TOPIC_LABELS = {
+    ar: { 'طبخ': 'طبخ', 'سفر': 'سفر', 'كتب': 'كتب', 'تقنية': 'تقنية', 'أخرى': 'أخرى' },
+    en: { 'طبخ': 'Cooking', 'سفر': 'Travel', 'كتب': 'Books', 'تقنية': 'Tech', 'أخرى': 'Other' }
+  };
+  const AVATAR_COLORS = ['#ff2442', '#3f6b4e', '#6d5a9e', '#2f6f8f', '#8a6d1f', '#a1475b'];
   const MAX_TEXT = 600;
+
+  const STR = {
+    ar: {
+      brand: 'رواق', langSwitch: 'English', guest: 'زائر', mod: 'مشرف', member: 'عضو', you: 'أنت',
+      authTitle: 'أهلاً بك في رواق', authSub: 'سجّل حساباً لتنشر وتتفاعل. تصفّح المنشورات متاح للجميع.',
+      tabIn: 'تسجيل الدخول', tabUp: 'حساب جديد', nameLbl: 'الاسم الظاهر', namePh: 'مثال: سارة',
+      emailLbl: 'البريد الإلكتروني', passLbl: 'كلمة المرور', passPh: '8 أحرف على الأقل',
+      login: 'دخول', signup: 'إنشاء الحساب', nameLen: 'الاسم الظاهر يجب أن يكون بين 2 و30 حرفاً.',
+      confirmSent: 'أرسلنا رابط التأكيد إلى بريدك. افتحه ثم عد لتسجيل الدخول.',
+      navFeed: 'الرئيسية', navDiscover: 'اكتشف', navPublish: 'انشر', navProfile: 'ملفي',
+      allTopics: 'الكل', topicsLbl: 'المواضيع', latest: 'آخر المنشورات',
+      share: '📋 شارك رواق مع أصدقائك', shareText: 'جرّب منصة رواق للمشاركة بالعربية: منشورات حسب المواضيع، وإعجابات وتعليقات.',
+      copied: 'تم نسخ الرابط. شاركه مع أصدقائك.', shareErr: 'تعذّر فتح المشاركة أو النسخ على هذا المتصفح.',
+      discoverTitle: 'اكتشف حسب الموضوع', searchPh: 'ابحث في المنشورات أو بالاسم', searchAria: 'بحث في المنشورات',
+      newPost: 'منشور جديد', topicLbl: 'الموضوع', bodyLbl: 'ماذا تريد أن تشارك؟', bodyPh: 'شارك تجربتك أو نصيحتك...',
+      publish: 'نشر', postBtn: 'نشر', meDefault: 'حسابي', statPosts: 'منشورات', statLikes: 'إعجابات', statComments: 'تعليقات',
+      logout: 'تسجيل الخروج', myPosts: 'منشوراتي', hiddenTag: 'مخفي',
+      like: 'إعجاب', unlike: 'إلغاء الإعجاب', reported: 'تم الإبلاغ', report: '🚩 إبلاغ', reportsCount: 'بلاغات: ',
+      hide: 'إخفاء المنشور', unhide: 'إظهار المنشور', del: 'حذف', confirmDel: 'تأكيد الحذف النهائي',
+      noComments: 'لا توجد تعليقات بعد. كن أول من يعلّق.', loginToComment: 'سجّل الدخول للتعليق.',
+      commentPh: 'اكتب تعليقاً', commentAria: 'تعليق',
+      feedEmptyT: 'لا توجد منشورات بعد', feedEmptyX: 'كن أول من يشارك.',
+      discEmptyT: 'لا توجد منشورات هنا', discEmptyX: 'جرّب موضوعاً آخر.',
+      myEmptyT: 'لم تنشر شيئاً بعد', myEmptyX: 'منشوراتك ستظهر هنا.',
+      loginToPost: 'سجّل الدخول لتنشر.', emptyBody: 'اكتب شيئاً قبل النشر.', tooLong: 'المنشور أطول من {n} حرف.',
+      reportSent: 'تم إرسال البلاغ. شكراً لك.', loadErr: 'تعذّر تحميل المنشورات: ',
+      dupe: 'سبق أن فعلت ذلك.', noPerm: 'لا تملك صلاحية لهذا الإجراء.', badLogin: 'البريد أو كلمة المرور غير صحيحة.',
+      registered: 'هذا البريد مسجّل مسبقاً.', pwWeak: 'كلمة المرور قصيرة أو ضعيفة، استخدم 8 أحرف على الأقل.',
+      emailBad: 'تحقق من صيغة البريد الإلكتروني.', netErr: 'تعذّر الاتصال. تحقق من الإنترنت وحاول مجدداً.',
+      noAction: 'لا يمكن تنفيذ هذا الإجراء.', generic: 'تعذّر تنفيذ الطلب الآن. حاول مرة أخرى.'
+    },
+    en: {
+      brand: 'Ruwaq', langSwitch: 'العربية', guest: 'Guest', mod: 'Moderator', member: 'Member', you: 'You',
+      authTitle: 'Welcome to Ruwaq', authSub: 'Create an account to post and interact. Anyone can browse posts.',
+      tabIn: 'Log in', tabUp: 'Sign up', nameLbl: 'Display name', namePh: 'e.g. Sara',
+      emailLbl: 'Email', passLbl: 'Password', passPh: 'At least 8 characters',
+      login: 'Log in', signup: 'Create account', nameLen: 'Display name must be between 2 and 30 characters.',
+      confirmSent: 'We sent a confirmation link to your email. Open it, then come back to log in.',
+      navFeed: 'Home', navDiscover: 'Discover', navPublish: 'Post', navProfile: 'Me',
+      allTopics: 'All', topicsLbl: 'Topics', latest: 'Latest posts',
+      share: '📋 Share Ruwaq with friends', shareText: 'Try Ruwaq, an Arabic sharing platform: posts by topic, likes and comments.',
+      copied: 'Link copied. Share it with your friends.', shareErr: 'Could not open sharing or copy on this browser.',
+      discoverTitle: 'Discover by topic', searchPh: 'Search posts or names', searchAria: 'Search posts',
+      newPost: 'New post', topicLbl: 'Topic', bodyLbl: 'What would you like to share?', bodyPh: 'Share your experience or tip...',
+      publish: 'Publish', postBtn: 'Post', meDefault: 'My account', statPosts: 'Posts', statLikes: 'Likes', statComments: 'Comments',
+      logout: 'Log out', myPosts: 'My posts', hiddenTag: 'Hidden',
+      like: 'Like', unlike: 'Unlike', reported: 'Reported', report: '🚩 Report', reportsCount: 'Reports: ',
+      hide: 'Hide post', unhide: 'Show post', del: 'Delete', confirmDel: 'Confirm permanent delete',
+      noComments: 'No comments yet. Be the first to comment.', loginToComment: 'Log in to comment.',
+      commentPh: 'Write a comment', commentAria: 'Comment',
+      feedEmptyT: 'No posts yet', feedEmptyX: 'Be the first to share.',
+      discEmptyT: 'No posts here', discEmptyX: 'Try another topic.',
+      myEmptyT: 'You have not posted yet', myEmptyX: 'Your posts will appear here.',
+      loginToPost: 'Log in to post.', emptyBody: 'Write something before posting.', tooLong: 'The post is longer than {n} characters.',
+      reportSent: 'Report sent. Thank you.', loadErr: 'Could not load posts: ',
+      dupe: 'You already did that.', noPerm: 'You do not have permission for this action.', badLogin: 'Email or password is incorrect.',
+      registered: 'This email is already registered.', pwWeak: 'Password is too short or weak. Use at least 8 characters.',
+      emailBad: 'Check the email format.', netErr: 'Connection failed. Check your internet and try again.',
+      noAction: 'This action cannot be done.', generic: 'Could not complete the request now. Try again.'
+    }
+  };
+
+  let lang = 'ar';
+  try { const saved = localStorage.getItem('ruwaq-lang'); if (saved === 'en' || saved === 'ar') lang = saved; } catch (e) {}
+
+  function t(k, vars) {
+    let s = STR[lang][k] !== undefined ? STR[lang][k] : STR.ar[k];
+    if (s === undefined) s = k;
+    if (vars) Object.keys(vars).forEach((x) => { s = s.replace('{' + x + '}', vars[x]); });
+    return s;
+  }
+  function topicLabel(k) { return k === 'all' ? t('allTopics') : TOPIC_LABELS[lang][k]; }
 
   const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     auth: { persistSession: true, autoRefreshToken: true }
@@ -264,7 +345,7 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
   let reportedByMe = new Set();
   let openComments = new Set();
   let pendingDelete = null;
-  let topicFilter = 'الكل';
+  let topicFilter = 'all';
   let authMode = 'in';
   let loaded = false;
   let currentView = 'feed';
@@ -282,15 +363,15 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
   function friendly(err) {
     const msg = (err && (err.message || '')).toLowerCase();
     const code = err && err.code;
-    if (code === '23505') return 'سبق أن فعلت ذلك.';
-    if (code === '42501' || msg.includes('row-level security')) return 'لا تملك صلاحية لهذا الإجراء.';
-    if (msg.includes('invalid login')) return 'البريد أو كلمة المرور غير صحيحة.';
-    if (msg.includes('already registered') || msg.includes('already been registered')) return 'هذا البريد مسجّل مسبقاً.';
-    if (msg.includes('password')) return 'كلمة المرور قصيرة أو ضعيفة، استخدم 8 أحرف على الأقل.';
-    if (msg.includes('email')) return 'تحقق من صيغة البريد الإلكتروني.';
-    if (msg.includes('network') || msg.includes('fetch')) return 'تعذّر الاتصال. تحقق من الإنترنت وحاول مجدداً.';
-    if (msg.includes('الإخفاء') || msg.includes('عداد')) return 'لا يمكن تنفيذ هذا الإجراء.';
-    return 'تعذّر تنفيذ الطلب الآن. حاول مرة أخرى.';
+    if (code === '23505') return t('dupe');
+    if (code === '42501' || msg.includes('row-level security')) return t('noPerm');
+    if (msg.includes('invalid login')) return t('badLogin');
+    if (msg.includes('already registered') || msg.includes('already been registered')) return t('registered');
+    if (msg.includes('password')) return t('pwWeak');
+    if (msg.includes('email')) return t('emailBad');
+    if (msg.includes('network') || msg.includes('fetch')) return t('netErr');
+    if (msg.includes('الإخفاء') || msg.includes('عداد')) return t('noAction');
+    return t('generic');
   }
 
   function colorFor(id) {
@@ -300,10 +381,38 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
   }
   function initial(name) { return (name || 'ع').trim().charAt(0) || 'ع'; }
   function formatDate(iso) {
-    try { return new Date(iso).toLocaleDateString('ar-DZ', { day: 'numeric', month: 'long' }); } catch (e) { return ''; }
+    try { return new Date(iso).toLocaleDateString(lang === 'ar' ? 'ar-DZ' : 'en-US', { day: 'numeric', month: 'long' }); } catch (e) { return ''; }
   }
 
   function isMine(p) { return !!me && p.authorId === me.id; }
+
+  // ---------- اللغة ----------
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = lang === 'ar' ? 'رواق - منصة المشاركة' : 'Ruwaq - Sharing platform';
+    document.querySelectorAll('[data-i18n]').forEach((e) => { e.textContent = t(e.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-ph]').forEach((e) => { e.placeholder = t(e.dataset.i18nPh); });
+    document.querySelectorAll('[data-i18n-aria]').forEach((e) => { e.setAttribute('aria-label', t(e.dataset.i18nAria)); });
+    $('#langBtn').textContent = t('langSwitch');
+    const sel = $('#topicSel');
+    const current = sel.value || 'طبخ';
+    sel.replaceChildren(...TOPIC_KEYS.map((k) => {
+      const o = el('option', '', TOPICS[k] + ' ' + topicLabel(k));
+      o.value = k;
+      return o;
+    }));
+    sel.value = current;
+    setAuthMode(authMode);
+  }
+
+  function setLang(l) {
+    lang = l;
+    try { localStorage.setItem('ruwaq-lang', l); } catch (e) {}
+    setStatus('');
+    applyLang();
+    render();
+  }
 
   // ---------- تحميل البيانات ----------
   async function loadMe() {
@@ -317,7 +426,7 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
     me = {
       id: user.id,
       email: user.email || '',
-      name: (prof && prof.display_name) || (user.user_metadata && user.user_metadata.display_name) || 'عضو',
+      name: (prof && prof.display_name) || (user.user_metadata && user.user_metadata.display_name) || t('member'),
       isMod: !!mod
     };
   }
@@ -332,7 +441,7 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
       me ? sb.from('reports').select('post_id,reporter_id') : Promise.resolve({ data: [] })
     ]);
 
-    if (postsRes.error) { setStatus('تعذّر تحميل المنشورات: ' + friendly(postsRes.error)); loaded = true; render(); return; }
+    if (postsRes.error) { setStatus(t('loadErr') + friendly(postsRes.error)); loaded = true; render(); return; }
     setStatus('');
 
     const commentsBy = new Map();
@@ -346,7 +455,7 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
     posts = (postsRes.data || []).map((p) => ({
       id: p.id,
       authorId: p.author_id,
-      authorName: (p.profiles && p.profiles.display_name) || 'عضو',
+      authorName: (p.profiles && p.profiles.display_name) || t('member'),
       topic: TOPICS[p.topic] ? p.topic : 'أخرى',
       text: p.body,
       likes: p.likes_count || 0,
@@ -379,10 +488,10 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
     av.style.background = mine ? 'var(--accent)' : colorFor(p.authorId);
     av.setAttribute('aria-hidden', 'true');
     const meta = el('div', 'meta');
-    meta.append(el('strong', '', mine ? 'أنت' : p.authorName));
-    if (p.hidden) meta.append(el('span', 'hidden-tag', 'مخفي'));
+    meta.append(el('strong', '', mine ? t('you') : p.authorName));
+    if (p.hidden) meta.append(el('span', 'hidden-tag', t('hiddenTag')));
     meta.append(el('br'), el('small', '', formatDate(p.createdAt)));
-    head.append(av, meta, el('span', 'topic-pill', (TOPICS[p.topic] || '✨') + ' ' + p.topic));
+    head.append(av, meta, el('span', 'topic-pill', (TOPICS[p.topic] || '✨') + ' ' + topicLabel(p.topic)));
     card.append(head);
 
     card.append(el('p', 'body', p.text));
@@ -398,7 +507,7 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
     like.dataset.action = 'like';
     like.dataset.id = p.id;
     like.setAttribute('aria-pressed', String(isLiked));
-    like.setAttribute('aria-label', (isLiked ? 'إلغاء الإعجاب' : 'إعجاب') + '، ' + p.likes);
+    like.setAttribute('aria-label', (isLiked ? t('unlike') : t('like')) + '، ' + p.likes);
     like.disabled = !me;
 
     const cm = el('button', 'act', '💬 ' + p.comments.length);
@@ -410,7 +519,7 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
 
     if (!mine && me) {
       const reported = reportedByMe.has(p.id);
-      const rep = el('button', 'act', reported ? 'تم الإبلاغ' : '🚩 إبلاغ');
+      const rep = el('button', 'act', reported ? t('reported') : t('report'));
       rep.type = 'button';
       rep.dataset.action = 'report';
       rep.dataset.id = p.id;
@@ -426,13 +535,13 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
 
   function modBox(p) {
     const box = el('div', 'mod');
-    box.append(el('span', 'count', 'بلاغات: ' + (reportCounts.get(p.id) || 0)));
-    const hb = el('button', 'act', p.hidden ? 'إظهار المنشور' : 'إخفاء المنشور');
+    box.append(el('span', 'count', t('reportsCount') + (reportCounts.get(p.id) || 0)));
+    const hb = el('button', 'act', p.hidden ? t('unhide') : t('hide'));
     hb.type = 'button';
     hb.dataset.action = p.hidden ? 'unhide' : 'hide';
     hb.dataset.id = p.id;
     box.append(hb);
-    const del = el('button', 'act danger', pendingDelete === p.id ? 'تأكيد الحذف النهائي' : 'حذف');
+    const del = el('button', 'act danger', pendingDelete === p.id ? t('confirmDel') : t('del'));
     del.type = 'button';
     del.dataset.action = pendingDelete === p.id ? 'delete-confirm' : 'delete';
     del.dataset.id = p.id;
@@ -442,10 +551,10 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
 
   function commentsBox(p) {
     const box = el('div', 'comments');
-    if (p.comments.length === 0) box.append(el('p', 'muted', 'لا توجد تعليقات بعد. كن أول من يعلّق.'));
+    if (p.comments.length === 0) box.append(el('p', 'muted', t('noComments')));
     p.comments.forEach((c) => {
       const row = el('p', 'comment');
-      const who = me && c.authorId === me.id ? 'أنت' : (c.name || 'عضو');
+      const who = me && c.authorId === me.id ? t('you') : (c.name || t('member'));
       row.append(el('strong', '', who + ': '), document.createTextNode(c.text));
       box.append(row);
     });
@@ -455,14 +564,14 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
       const input = el('input');
       input.name = 'c';
       input.maxLength = 200;
-      input.placeholder = 'اكتب تعليقاً';
-      input.setAttribute('aria-label', 'تعليق');
-      const btn = el('button', 'primary', 'نشر');
+      input.placeholder = t('commentPh');
+      input.setAttribute('aria-label', t('commentAria'));
+      const btn = el('button', 'primary', t('postBtn'));
       btn.type = 'submit';
       form.append(input, btn);
       box.append(form);
     } else {
-      box.append(el('p', 'muted', 'سجّل الدخول للتعليق.'));
+      box.append(el('p', 'muted', t('loginToComment')));
     }
     return box;
   }
@@ -476,11 +585,12 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
   function visiblePosts() { return posts.filter((p) => !p.hidden || (me && me.isMod)); }
 
   function renderChips(sel, cls) {
-    $(sel).replaceChildren(...['الكل', ...Object.keys(TOPICS)].map((t) => {
-      const b = el('button', cls, cls === 'chip' && t !== 'الكل' ? TOPICS[t] + ' ' + t : t);
+    $(sel).replaceChildren(...['all', ...TOPIC_KEYS].map((k) => {
+      const label = k === 'all' ? topicLabel('all') : (cls === 'chip' ? TOPICS[k] + ' ' + topicLabel(k) : topicLabel(k));
+      const b = el('button', cls, label);
       b.type = 'button';
-      b.dataset.topic = t;
-      b.setAttribute('aria-pressed', String(t === topicFilter));
+      b.dataset.topic = k;
+      b.setAttribute('aria-pressed', String(k === topicFilter));
       return b;
     }));
   }
@@ -488,21 +598,21 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
   function renderFeed() {
     renderChips('#feedChips', 'cat-tab');
     const base = visiblePosts();
-    const list = topicFilter === 'الكل' ? base : base.filter((p) => p.topic === topicFilter);
+    const list = topicFilter === 'all' ? base : base.filter((p) => p.topic === topicFilter);
     if (!loaded) $('#feedList').replaceChildren(el('div', 'skeleton'));
-    else if (list.length === 0) $('#feedList').replaceChildren(emptyBox('✦', 'لا توجد منشورات بعد', 'كن أول من يشارك.'));
+    else if (list.length === 0) $('#feedList').replaceChildren(emptyBox('✦', t('feedEmptyT'), t('feedEmptyX')));
     else $('#feedList').replaceChildren(...list.map(postCard));
   }
 
   function renderDiscover() {
     renderChips('#chips', 'chip');
     const base = visiblePosts();
-    const byTopic = topicFilter === 'الكل' ? base : base.filter((p) => p.topic === topicFilter);
+    const byTopic = topicFilter === 'all' ? base : base.filter((p) => p.topic === topicFilter);
     const list = searchQuery
       ? byTopic.filter((p) => p.text.toLowerCase().includes(searchQuery) || p.authorName.toLowerCase().includes(searchQuery))
       : byTopic;
     if (!loaded) $('#discoverList').replaceChildren(el('div', 'skeleton'));
-    else if (list.length === 0) $('#discoverList').replaceChildren(emptyBox('◎', 'لا توجد منشورات هنا', 'جرّب موضوعاً آخر.'));
+    else if (list.length === 0) $('#discoverList').replaceChildren(emptyBox('◎', t('discEmptyT'), t('discEmptyX')));
     else $('#discoverList').replaceChildren(...list.map(postCard));
   }
 
@@ -517,18 +627,18 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
     $('#statPosts').textContent = String(mine.length);
     $('#statLikes').textContent = String(mine.reduce((s, p) => s + p.likes, 0));
     $('#statComments').textContent = String(mine.reduce((s, p) => s + p.comments.length, 0));
-    if (mine.length === 0) $('#myList').replaceChildren(emptyBox('✎', 'لم تنشر شيئاً بعد', 'منشوراتك ستظهر هنا.'));
+    if (mine.length === 0) $('#myList').replaceChildren(emptyBox('✎', t('myEmptyT'), t('myEmptyX')));
     else $('#myList').replaceChildren(...mine.map(postCard));
   }
 
   function renderChrome() {
     const b = $('#badge');
-    if (!me) { b.textContent = 'زائر'; b.className = 'pill'; }
-    else if (me.isMod) { b.textContent = 'مشرف'; b.className = 'pill admin'; }
+    if (!me) { b.textContent = t('guest'); b.className = 'pill'; }
+    else if (me.isMod) { b.textContent = t('mod'); b.className = 'pill admin'; }
     else { b.textContent = me.name; b.className = 'pill'; }
 
     $('#publishBtn').disabled = !me;
-    $('#composeErr').textContent = me ? '' : 'سجّل الدخول لتنشر.';
+    $('#composeErr').textContent = me ? '' : t('loginToPost');
   }
 
   function render() {
@@ -544,7 +654,7 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
     if (v === 'compose' && !me) { $('#v-auth').hidden = false; v = 'feed'; }
     currentView = v;
     ['feed', 'discover', 'compose', 'profile'].forEach((n) => { $('#v-' + n).hidden = n !== v; });
-    document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-current', t.dataset.view === v ? 'page' : 'false'));
+    document.querySelectorAll('.tab').forEach((tb) => tb.setAttribute('aria-current', tb.dataset.view === v ? 'page' : 'false'));
     render();
     window.scrollTo({ top: 0 });
   }
@@ -554,9 +664,9 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
     const body = f.elements.body.value.trim();
     const topic = f.elements.topic.value;
     const err = $('#composeErr');
-    if (!me) { err.textContent = 'سجّل الدخول لتنشر.'; return; }
-    if (!body) { err.textContent = 'اكتب شيئاً قبل النشر.'; return; }
-    if (body.length > MAX_TEXT) { err.textContent = 'المنشور أطول من ' + MAX_TEXT + ' حرف.'; return; }
+    if (!me) { err.textContent = t('loginToPost'); return; }
+    if (!body) { err.textContent = t('emptyBody'); return; }
+    if (body.length > MAX_TEXT) { err.textContent = t('tooLong', { n: MAX_TEXT }); return; }
     err.textContent = '';
     $('#publishBtn').disabled = true;
     const { error } = await sb.from('posts').insert({ author_id: me.id, topic: topic, body: body });
@@ -590,7 +700,7 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
     if (!me || reportedByMe.has(id)) return;
     const { error } = await sb.from('reports').insert({ post_id: id, reporter_id: me.id, reason: REPORT_REASON });
     if (error && error.code !== '23505') { setStatus(friendly(error)); return; }
-    setStatus('تم إرسال البلاغ. شكراً لك.');
+    setStatus(t('reportSent'));
     await loadData();
   }
 
@@ -615,7 +725,7 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
     $('#tabIn').setAttribute('aria-selected', String(mode === 'in'));
     $('#tabUp').setAttribute('aria-selected', String(mode === 'up'));
     $('#nameLabel').hidden = mode !== 'up';
-    $('#authBtn').textContent = mode === 'in' ? 'دخول' : 'إنشاء الحساب';
+    $('#authBtn').textContent = mode === 'in' ? t('login') : t('signup');
     $('#authErr').textContent = '';
     $('#authForm').elements.password.autocomplete = mode === 'in' ? 'current-password' : 'new-password';
   }
@@ -627,7 +737,7 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
     const err = $('#authErr');
     err.textContent = '';
     if (authMode === 'up' && (name.length < 2 || name.length > 30)) {
-      err.textContent = 'الاسم الظاهر يجب أن يكون بين 2 و30 حرفاً.';
+      err.textContent = t('nameLen');
       return;
     }
     $('#authBtn').disabled = true;
@@ -641,7 +751,7 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
         });
         if (error) { err.textContent = friendly(error); return; }
         if (!data.session) {
-          err.textContent = 'أرسلنا رابط التأكيد إلى بريدك. افتحه ثم عد لتسجيل الدخول.';
+          err.textContent = t('confirmSent');
           return;
         }
       }
@@ -662,17 +772,13 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
   }
 
   // ---------- ربط الأحداث ----------
-  $('#topicSel').replaceChildren(...Object.keys(TOPICS).map((t) => {
-    const o = el('option', '', TOPICS[t] + ' ' + t);
-    o.value = t;
-    return o;
-  }));
-
   document.querySelector('#composer textarea').addEventListener('input', (e) => {
     $('#counter').textContent = e.target.value.length + ' / ' + MAX_TEXT;
   });
 
   document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => setAuthMode(b.dataset.mode)));
+
+  $('#langBtn').addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar'));
 
   $('#logoutBtn').addEventListener('click', async () => {
     await sb.auth.signOut();
@@ -681,12 +787,12 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
   });
 
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-action],[data-view],[data-topic]');
-    if (!t || t.disabled) return;
-    if (t.dataset.view) { setView(t.dataset.view); return; }
-    if (t.dataset.topic) { topicFilter = t.dataset.topic; render(); return; }
-    const id = t.dataset.id;
-    switch (t.dataset.action) {
+    const tg = e.target.closest('[data-action],[data-view],[data-topic]');
+    if (!tg || tg.disabled) return;
+    if (tg.dataset.view) { setView(tg.dataset.view); return; }
+    if (tg.dataset.topic && tg.tagName === 'BUTTON') { topicFilter = tg.dataset.topic; render(); return; }
+    const id = tg.dataset.id;
+    switch (tg.dataset.action) {
       case 'like': toggleLike(id); break;
       case 'comments':
         if (openComments.has(id)) openComments.delete(id); else openComments.add(id);
@@ -719,16 +825,16 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
 
   $('#shareBtn').addEventListener('click', async () => {
     const url = 'https://memesfunnyyahhh-beep.github.io/Ruwaq-/';
-    const text = 'جرّب منصة رواق للمشاركة بالعربية: منشورات حسب المواضيع، وإعجابات وتعليقات.';
+    const text = t('shareText');
     try {
       if (navigator.share) {
-        await navigator.share({ title: 'رواق', text: text, url: url });
+        await navigator.share({ title: t('brand'), text: text, url: url });
       } else {
         await navigator.clipboard.writeText(text + '\n' + url);
-        setStatus('تم نسخ الرابط. شاركه مع أصدقائك.');
+        setStatus(t('copied'));
       }
     } catch (e) {
-      if (e && e.name !== 'AbortError') setStatus('تعذّر فتح المشاركة أو النسخ على هذا المتصفح.');
+      if (e && e.name !== 'AbortError') setStatus(t('shareErr'));
     }
   });
 
@@ -736,7 +842,7 @@ label textarea { color: var(--ink); font-weight: 400; resize: vertical; min-heig
     if (event === 'SIGNED_OUT') { me = null; }
   });
 
-  setAuthMode('in');
+  applyLang();
   refresh();
 })();
 </script>
